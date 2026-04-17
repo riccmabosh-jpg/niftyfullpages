@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dairy Equipment | Nifty Machines</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+
+body{
+background:#0b1220;
+color:#e5e7eb;
+line-height:1.6;
+}
+
+/* CONTAINER */
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+/* HEADER */
+h1{
+text-align:center;
+margin-bottom:20px;
+color:#22c55e;
+}
+
+/* TEXT */
+p{
+margin-bottom:15px;
+color:#cbd5f5;
+}
+
+/* IMAGE GRID */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin:30px 0;
+}
+
+.gallery img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* LIST */
+.equipment-list ul{
+display:grid;
+grid-template-columns: repeat(2, 1fr);
+gap:10px 30px;
+list-style-type: none;
+padding-left:0;
+margin-top:20px;
+}
+
+.equipment-list li{
+background:#1e293b;
+padding:10px;
+border-radius:6px;
+font-weight:600; /* makes it bold */
+text-align:center; /* centers text inside each box */
+transition:0.2s;
+}
+
+.equipment-list li:hover{
+background:#334155;
+transform:translateY(-3px);
+}
+
+@media(max-width:600px){
+
+.equipment-list ul{
+grid-template-columns: 1fr; /* stacks to one column */
+}
+
+}
+
+h2{
+text-align:center;
+margin-top:40px;
+margin-bottom:20px;
+color:#22c55e;
+font-size:22px;
+position:relative;
+}
+
+h2::after{
+content:"";
+display:block;
+width:60px;
+height:3px;
+background:#22c55e;
+margin:8px auto 0;
+border-radius:2px;
+}
+
+
+/* BUTTON */
+.back{
+display:inline-block;
+margin-top:30px;
+padding:10px 15px;
+background:#22c55e;
+color:#000;
+text-decoration:none;
+border-radius:6px;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+.gallery img{
+height:160px;
+}
+}
+
+.whatsapp-top{
+position:fixed;
+top:20px;
+right:20px;
+background:#25d366;
+color:#000;
+padding:10px 15px;
+border-radius:6px;
+text-decoration:none;
+font-weight:600;
+z-index:1000;
+}
+
+.whatsapp-float{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25d366;
+color:#fff;
+font-size:22px;
+padding:15px;
+border-radius:50%;
+text-decoration:none;
+z-index:1000;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.equipment-list li{
+cursor:pointer;
+}
+
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.modal-content{
+background:#1e293b;
+padding:25px;
+border-radius:10px;
+max-width:500px;
+text-align:center;
+}
+
+.modal-content h3{
+color:#22c55e;
+margin-bottom:10px;
+}
+
+/* ===== SOCIAL SECTION ===== */
+.social-section{
+text-align:center;
+margin-top:50px;
+padding:30px 10px;
+background:#0f172a;
+border-top:1px solid #1e293b;
+}
+
+.social-section h2{
+color:#22c55e;
+margin-bottom:20px;
+}
+
+/* SOCIAL BUTTONS */
+.socials{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.social{
+padding:12px 18px;
+border-radius:8px;
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:0.25s ease;
+}
+
+/* COLORS */
+.call{background:#22c55e; color:#000;}
+.youtube{background:#ff0000;}
+.facebook{background:#1877f2;}
+.twitter{background:#000;}
+.tiktok{background:#111; border:1px solid #25f4ee;}
+
+/* ===== UNIFIED HOVER EFFECTS ===== */
+
+/* WhatsApp buttons */
+.whatsapp-top,
+.whatsapp-float{
+transition:0.3s ease;
+}
+
+.whatsapp-top:hover{
+background:#1ebe5d;
+transform:translateY(-3px);
+}
+
+.whatsapp-float:hover{
+background:#1ebe5d;
+transform:scale(1.1);
+}
+
+/* Social hover */
+.social:hover{
+transform:translateY(-4px);
+opacity:0.9;
+color: #22c55e63;
+}
+
+/* List items (KEEP YOUR EXISTING BUT IMPROVED) */
+.equipment-list li:hover{
+background:#334155;
+transform:translateY(-4px);
+box-shadow:0 6px 15px rgba(0,0,0,0.3);
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+
+<a href="https://wa.me/254725866476" class="whatsapp-top">WhatsApp</a>
+
+
+<div class="container">
+
+<h1>Dairy Equipment Fabrication</h1>
+
+<p>
+At Nifty Machines Limited, we specialize in designing and fabricating high-quality stainless steel dairy equipment tailored for small to medium-scale farms and milk processing businesses across Kenya. Our equipment is built to meet hygiene standards, ensure durability, and improve production efficiency.
+</p>
+
+<p>
+We understand the demands of dairy production, from milk collection and storage to processing and packaging. That is why we deliver custom-built solutions that are reliable, easy to maintain, and suited for local operating conditions.
+</p>
+
+<!-- IMAGE GRID -->
+<div class="gallery">
+<img src="images/cisterns.jpg" alt="Milk Cooling Tank">
+<img src="images/milk_atms.jpg" alt="Milk Processing Equipment">
+<img src="images/mini_dairy_plant.jpg" alt="Dairy Storage Tanks">
+<img src="images/yoghurt_making.jpg" alt="Stainless Steel Fabrication">
+</div>
+
+<h2>Our Dairy Equipment Includes:</h2>
+
+<div class="equipment-list">
+<ul>
+<li onclick="openModal('cooling')">Milk Cooling Tanks (Bulk Milk Coolers)</li>
+<li onclick="openModal('pasteurizer')">Milk Pasteurizers</li>
+<li onclick="openModal('storage')">Milk Storage Tanks</li>
+<li onclick="openModal('transport')">Milk Transportation Tanks</li>
+<li onclick="openModal('cheese')">Cheese Processing Vats</li>
+<li onclick="openModal('yogurt')">Yogurt Processing Units</li>
+<li onclick="openModal('separator')">Cream Separators</li>
+<li onclick="openModal('butter')">Butter Churns</li>
+<li onclick="openModal('reception')">Milk Reception Tanks</li>
+<li onclick="openModal('filter')">Milk Filtering Systems</li>
+<li onclick="openModal('homogenizer')">Milk Homogenizers</li>
+<li onclick="openModal('heating')">Milk Heating Tanks</li>
+<li onclick="openModal('packaging')">Milk Packaging Units</li>
+<li onclick="openModal('cans')">Stainless Steel Milk Cans</li>
+<li onclick="openModal('cip')">CIP Systems</li>
+
+</ul>
+</div>
+
+
+<p>
+All our equipment is fabricated using high-grade stainless steel to ensure corrosion resistance, food safety compliance, and long service life. We also offer installation and customization services depending on your production capacity and specific needs.
+</p>
+
+<p>
+Whether you are starting a dairy business or upgrading your existing system, Nifty Machines provides reliable solutions that help you scale efficiently.
+</p>
+
+<a href="index.html" class="back">← Back to Home</a>
+
+</div>
+
+<div id="modal" class="modal" onclick="closeModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<a href="https://wa.me/254725866476" class="whatsapp-float">💬</a>
+
+<section class="social-section">
+  <h2>Connect With Us</h2>
+
+  <div class="socials">
+
+    <a href="tel:+254725866476" class="social call">📞 Call</a>
+
+    <a href="#" class="social youtube">▶ YouTube</a>
+
+    <a href="#" class="social facebook">📘 Facebook</a>
+
+    <a href="#" class="social twitter">𝕏 Twitter</a>
+
+    <a href="#" class="social tiktok">🎵 TikTok</a>
+
+  </div>
+</section>
+
+
+
+<script>
+const data = {
+cooling: {
+title: "Milk Cooling Tanks",
+text: "Our stainless steel cooling tanks ensure rapid temperature control to preserve milk quality and prevent bacterial growth. Built with durable materials, they maintain hygiene and long-term reliability. Ideal for farmers and collection centers needing efficient storage solutions."
+},
+
+pasteurizer: {
+title: "Milk Pasteurizers",
+text: "Our pasteurizers are designed for safe and consistent heat treatment, ensuring milk is free from harmful bacteria. Stainless steel construction guarantees food safety and easy cleaning. Perfect for dairy processors aiming for high-quality production."
+},
+
+storage: {
+title: "Milk Storage Tanks",
+text: "We fabricate corrosion-resistant storage tanks that maintain milk freshness over time. Designed for hygiene and durability, they are easy to clean and maintain. Suitable for both small and large-scale dairy operations."
+},
+
+transport: {
+title: "Milk Transport Tanks",
+text: "Our transport tanks are built for safe milk movement while preserving quality during transit. Stainless steel ensures hygiene and durability even under harsh conditions. Ideal for distribution and logistics in dairy businesses."
+},
+
+cheese: {
+title: "Cheese Processing Vats",
+text: "These vats are engineered for controlled cheese production processes. Stainless steel ensures precise temperature handling and hygiene compliance. Essential for consistent, high-quality cheese output."
+},
+
+yogurt: {
+title: "Yogurt Processing Units",
+text: "Our yogurt units support fermentation and mixing processes with precision. Durable stainless steel ensures hygiene and long-term use. Ideal for businesses producing yogurt at scale."
+},
+
+separator: {
+title: "Cream Separators",
+text: "Efficient separation of cream from milk is achieved with our durable stainless steel systems. Designed for reliability and hygiene. Perfect for maximizing dairy output value."
+},
+
+butter: {
+title: "Butter Churns",
+text: "Our churns are built for efficient butter production with minimal effort. Stainless steel construction ensures cleanliness and durability. Ideal for dairy farms and processing plants."
+},
+
+reception: {
+title: "Milk Reception Tanks",
+text: "Reception tanks provide the first stage of milk handling with hygienic storage. Designed for durability and easy cleaning. Essential for organized dairy processing systems."
+},
+
+filter: {
+title: "Milk Filtering Systems",
+text: "Our filtration systems remove impurities to improve milk quality. Built with food-grade stainless steel for safety and efficiency. Critical for maintaining high product standards."
+},
+
+homogenizer: {
+title: "Milk Homogenizers",
+text: "These machines ensure uniform consistency in milk products. Stainless steel design supports hygiene and durability. Ideal for professional dairy processing."
+},
+
+heating: {
+title: "Milk Heating Tanks",
+text: "Heating tanks allow controlled temperature processing for milk products. Built with high-grade steel for safety and longevity. Perfect for processing and preparation stages."
+},
+
+packaging: {
+title: "Milk Packaging Units",
+text: "Our packaging units ensure efficient and hygienic filling of milk products. Stainless steel guarantees food safety and durability. Designed for streamlined operations."
+},
+
+cans: {
+title: "Stainless Steel Milk Cans",
+text: "Durable milk cans designed for safe handling and transport. Easy to clean and resistant to corrosion. Ideal for daily farm use."
+},
+
+cip: {
+title: "CIP Systems",
+text: "Clean-In-Place systems ensure automated cleaning of equipment without disassembly. Stainless steel ensures hygiene and efficiency. Essential for maintaining high sanitation standards."
+}
+};
+
+function openModal(key){
+document.getElementById("modal").style.display="flex";
+document.getElementById("modalTitle").innerText = data[key].title;
+document.getElementById("modalText").innerText = data[key].text;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+</script>
+
+</body>
+</html>

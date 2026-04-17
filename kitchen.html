@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitchen Equipment | Nifty Machines</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+
+body{background:#0b1220;color:#e5e7eb;line-height:1.6;}
+
+.container{max-width:1000px;margin:auto;padding:20px;}
+
+h1{text-align:center;margin-bottom:20px;color:#22c55e;}
+
+p{margin-bottom:15px;color:#cbd5f5;}
+
+h2{
+text-align:center;
+margin-top:40px;
+margin-bottom:20px;
+color:#22c55e;
+position:relative;
+}
+h2::after{
+content:"";
+display:block;
+width:60px;
+height:3px;
+background:#22c55e;
+margin:8px auto 0;
+border-radius:2px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin:30px 0;
+}
+
+.gallery img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* GRID ITEMS */
+.equipment-list ul{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px 20px;
+list-style:none;
+padding:0;
+margin-top:20px;
+}
+
+.equipment-list li{
+background:#1e293b;
+padding:12px;
+border-radius:8px;
+font-weight:600;
+text-align:center;
+cursor:pointer;
+transition:0.2s;
+}
+
+.equipment-list li:hover{
+background:#334155;
+transform:translateY(-3px);
+}
+
+.back{
+display:inline-block;
+margin-top:30px;
+padding:10px 15px;
+background:#22c55e;
+color:#000;
+text-decoration:none;
+border-radius:6px;
+}
+
+/* WHATSAPP */
+.whatsapp-top{
+position:fixed;top:20px;right:20px;
+background:#25d366;color:#000;
+padding:10px 15px;border-radius:6px;
+text-decoration:none;font-weight:600;z-index:1000;
+}
+
+.whatsapp-float{
+position:fixed;bottom:20px;right:20px;
+background:#25d366;color:#fff;
+font-size:22px;padding:15px;
+border-radius:50%;z-index:1000;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* MODAL */
+.modal{
+display:none;position:fixed;
+top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,0.85);
+justify-content:center;align-items:center;
+z-index:2000;
+}
+
+.modal-content{
+background:#1e293b;
+padding:25px;
+border-radius:10px;
+max-width:500px;
+text-align:center;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+.equipment-list ul{grid-template-columns:1fr;}
+.gallery img{height:160px;}
+}
+
+/* ===== SOCIAL SECTION ===== */
+.social-section{
+text-align:center;
+margin-top:50px;
+padding:30px 10px;
+background:#0f172a;
+border-top:1px solid #1e293b;
+}
+
+.social-section h2{
+color:#22c55e;
+margin-bottom:20px;
+}
+
+/* SOCIAL BUTTONS */
+.socials{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.social{
+padding:12px 18px;
+border-radius:8px;
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:0.25s ease;
+}
+
+/* COLORS */
+.call{background:#22c55e; color:#000;}
+.youtube{background:#ff0000;}
+.facebook{background:#1877f2;}
+.twitter{background:#000;}
+.tiktok{background:#111; border:1px solid #25f4ee;}
+
+/* ===== UNIFIED HOVER EFFECTS ===== */
+
+/* WhatsApp buttons */
+.whatsapp-top,
+.whatsapp-float{
+transition:0.3s ease;
+}
+
+.whatsapp-top:hover{
+background:#1ebe5d;
+transform:translateY(-3px);
+}
+
+.whatsapp-float:hover{
+background:#1ebe5d;
+transform:scale(1.1);
+}
+
+/* Social hover */
+.social:hover{
+transform:translateY(-4px);
+opacity:0.9;
+}
+
+/* List items (KEEP YOUR EXISTING BUT IMPROVED) */
+.equipment-list li:hover{
+background:#334155;
+transform:translateY(-4px);
+box-shadow:0 6px 15px rgba(0,0,0,0.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="https://wa.me/254725866476" class="whatsapp-top">WhatsApp</a>
+
+<div class="container">
+
+<h1>Kitchen Equipment Fabrication</h1>
+
+<p>We design and fabricate stainless steel kitchen systems for hotels, restaurants, and institutions in Kenya.</p>
+
+<p>Built for hygiene, durability, and efficient workflow in commercial kitchens.</p>
+
+<div class="gallery">
+<img src="images/kitchen.jpg">
+<img src="images/deep_fryer.jpg">
+<img src="images/food_display.jpg">
+<img src="images/kitchen_accessories.jpg">
+</div>
+
+<h2>Our Kitchen Equipment Includes:</h2>
+
+<div class="equipment-list">
+<ul>
+<li onclick="openModal('tables')">Stainless Steel Work Tables</li>
+<li onclick="openModal('sinks')">Commercial Sinks</li>
+<li onclick="openModal('counters')">Food Prep Counters</li>
+<li onclick="openModal('hoods')">Extractor Hoods</li>
+<li onclick="openModal('storage')">Storage Cabinets</li>
+<li onclick="openModal('dish')">Dishwashing Stations</li>
+<li onclick="openModal('bakery')">Bakery Equipment</li>
+<li onclick="openModal('layouts')">Custom Kitchen Layouts</li>
+</ul>
+</div>
+
+<a href="index.html" class="back">← Back to Home</a>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal" onclick="closeModal()">
+<div class="modal-content" onclick="event.stopPropagation()">
+<h3 id="modalTitle"></h3>
+<p id="modalText"></p>
+</div>
+</div>
+
+<a href="https://wa.me/254725866476" class="whatsapp-float">💬</a>
+
+<section class="social-section">
+  <h2>Connect With Us</h2>
+
+  <div class="socials">
+
+    <a href="tel:+254725866476" class="social call">📞 Call</a>
+
+    <a href="#" class="social youtube">▶ YouTube</a>
+
+    <a href="#" class="social facebook">📘 Facebook</a>
+
+    <a href="#" class="social twitter">𝕏 Twitter</a>
+
+    <a href="#" class="social tiktok">🎵 TikTok</a>
+
+  </div>
+</section>
+
+
+<script>
+const data = {
+tables:{title:"Work Tables",text:"Built with food-grade stainless steel ensuring hygiene, durability, and heavy-duty performance in busy kitchens."},
+sinks:{title:"Commercial Sinks",text:"Designed for continuous washing operations with corrosion resistance and easy cleaning surfaces."},
+counters:{title:"Prep Counters",text:"Optimized for food preparation efficiency with strong stainless steel structure for long-term use."},
+hoods:{title:"Extractor Hoods",text:"Ensures proper ventilation and smoke control in commercial cooking environments."},
+storage:{title:"Storage Cabinets",text:"Secure, hygienic storage solutions for kitchen tools and ingredients."},
+dish:{title:"Dish Stations",text:"Efficient washing systems designed for high-volume commercial kitchens."},
+bakery:{title:"Bakery Equipment",text:"Stainless steel bakery tables and racks for hygiene-sensitive baking operations."},
+layouts:{title:"Kitchen Layouts",text:"Custom-designed stainless steel kitchen installations tailored to workflow efficiency."}
+};
+
+function openModal(key){
+document.getElementById("modal").style.display="flex";
+document.getElementById("modalTitle").innerText=data[key].title;
+document.getElementById("modalText").innerText=data[key].text;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+</script>
+
+</body>
+</html>
